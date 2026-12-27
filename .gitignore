@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+replay/
+*.db-shm
+*.db-wal
+
+datasets/uploads/
+datasets/synthetic/*/chronotrust.db
+datasets/public/chronotrust_public.db
