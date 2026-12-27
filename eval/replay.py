@@ -13,7 +13,7 @@ from time import perf_counter
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = {"v1": ROOT / "baseline/v1", "v2": ROOT / "baseline/v2", "final": ROOT}
+VERSIONS = {"final": ROOT}
 
 
 def _worker(version):

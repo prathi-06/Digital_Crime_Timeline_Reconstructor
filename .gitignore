@@ -8,3 +8,5 @@ replay/
 *.db-wal
 
 datasets/uploads/
+datasets/synthetic/*/chronotrust.db
+datasets/public/chronotrust_public.db

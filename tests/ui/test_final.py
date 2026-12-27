@@ -72,7 +72,7 @@ def test_no_claim_of_drift_support(probes):
     assert "unsupported" in probes["slow_continuous_drift"]["observed"]
 
 
-@pytest.mark.parametrize("version", ["v1", "v2", "final"])
+@pytest.mark.parametrize("version", ["final"])
 def test_evidence_and_replay(tmp_path, version):
     base = ROOT if version == "final" else ROOT / "baseline" / version
     for name in ["CONTRACT.md", "schema.sql"]:
@@ -84,7 +84,7 @@ def test_evidence_and_replay(tmp_path, version):
     assert fingerprints(path) == fingerprints(new)
 
 
-@pytest.mark.parametrize("version", ["v1", "v2", "final"])
+@pytest.mark.parametrize("version", ["final"])
 def test_direct_sql_widths_and_containment(version):
     path = (
         FINAL

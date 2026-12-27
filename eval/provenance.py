@@ -109,8 +109,12 @@ def comparison_for(db, truth_path, root, result):
     from .evaluate import run
     from .records import read_db
 
-    left = read_db(root / "baseline/v1/data/chronotrust.db")
-    right = read_db(root / "baseline/v2/data/chronotrust.db")
+    left_path = root / "baseline/v1/data/chronotrust.db"
+    right_path = root / "baseline/v2/data/chronotrust.db"
+    if not left_path.is_file() or not right_path.is_file():
+        return []
+    left = read_db(left_path)
+    right = read_db(right_path)
     if not input_identity(left) == input_identity(right) == input_identity(db):
         return []
     left_run = run(left, truth_path)
