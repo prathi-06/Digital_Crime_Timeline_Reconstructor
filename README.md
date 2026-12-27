@@ -1,5 +1,7 @@
 # ChronoTrust
 
+[![tests](https://github.com/prathi-06/FOR2_Digital_Crime_Timeline_Reconstructor/actions/workflows/tests.yml/badge.svg)](https://github.com/prathi-06/FOR2_Digital_Crime_Timeline_Reconstructor/actions/workflows/tests.yml)
+
 ChronoTrust is a local forensic timeline reconstruction prototype that preserves interval uncertainty, clock-skew alternatives, and explicit ordering contradictions across heterogeneous logs instead of collapsing records to a single guessed timestamp.
 
 ![ChronoTrust dashboard showing clock corrections, investigation findings, and evidence sources](docs/ChronoTrust_Dashboard.png)
