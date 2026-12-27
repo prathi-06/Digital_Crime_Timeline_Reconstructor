@@ -51,11 +51,31 @@ def rows(db, ids):
         }
 
 
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+_UNTOUCHED_COLUMNS = frozenset(
+    {"datetime", "earliest_utc", "latest_utc", "candidate_count"}
+)
+
+
+def sanitize_csv_cell(value):
+    """Prefix leading formula triggers with a single quote for safe spreadsheet export."""
+    if isinstance(value, str) and value.startswith(_FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
+
+def _sanitize_row(row):
+    return {
+        k: (v if k in _UNTOUCHED_COLUMNS else sanitize_csv_cell(v))
+        for k, v in row.items()
+    }
+
+
 def csv_text(db, ids):
     out = io.StringIO(newline="")
     writer = csv.DictWriter(out, fieldnames=COLUMNS)
     writer.writeheader()
-    writer.writerows(rows(db, ids))
+    writer.writerows(_sanitize_row(row) for row in rows(db, ids))
     return out.getvalue()
 
 
@@ -106,5 +126,5 @@ def manifest_csv(db, ids):
     ]
     writer = csv.DictWriter(out, fieldnames=cols)
     writer.writeheader()
-    writer.writerows(manifest(db, ids))
+    writer.writerows(_sanitize_row(row) for row in manifest(db, ids))
     return out.getvalue()
